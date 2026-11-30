@@ -124,17 +124,6 @@ These are prototype values and should match the childcare guidelines cited in th
 
 ---
 
-## Status
-
-| Part | Status |
-|---|---|
-| Management and Staff website | Working prototype (FYP 1) |
-| Alerts from the AI models (audio distress CNN and Isolation Forest) | Planned. Alerts are currently demo data. |
-| Independent third-party reviewer website | Planned for FYP 2 |
-| Parent mobile app (Flutter) | Planned for FYP 2 |
-
----
-
 ## Team
 
 - Nur Irdinah binti Mohd Zamani: database and management website
