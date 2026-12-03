@@ -126,8 +126,8 @@ These are prototype values and should match the childcare guidelines cited in th
 
 ## Team
 
-- Nur Irdinah binti Mohd Zamani: database and management website
-- Wan Nur Hanees binti Wan Shukri: detection and machine learning
+- Nur Irdinah binti Mohd Zamani (2417126)
+- Wan Nur Hanees binti Wan Shukri (2415978)
 
 ## Credits
 
