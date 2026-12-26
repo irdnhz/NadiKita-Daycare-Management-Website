@@ -1346,3 +1346,37 @@ main {
 .hero {
     grid-template-columns: 1fr;
 }
+
+/* ---------- VIEW-ONLY BADGE AND DATE BAR ---------- */
+.viewonly {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 16px;
+    border: 1px solid var(--line-strong);
+    border-radius: 99px;
+    background: #fff;
+    color: var(--mute);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.viewonly::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--sage);
+}
+
+.datebar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.datebar input {
+    width: auto;
+}

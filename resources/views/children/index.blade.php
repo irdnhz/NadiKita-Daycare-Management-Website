@@ -34,12 +34,7 @@
                     @forelse ($children as $c)
                         <tr>
                             <td>{{ $c->code }}</td>
-                            <td>
-                                <div class="person">
-                                    <span class="av av-{{ $c->id % 5 }}">{{ mb_strtoupper(mb_substr($c->name, 0, 1)) }}</span>
-                                    <b>{{ $c->name }}</b>
-                                </div>
-                            </td>
+                            <td><b>{{ $c->name }}</b></td>
                             <td>{{ $c->age_group }}</td>
                             <td>{{ $c->behaviour ?: 'None noted' }}</td>
                             <td>
@@ -61,7 +56,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6">No children match your search.</td>
+                            <td colspan="6" class="empty">No children match your search.</td>
                         </tr>
                     @endforelse
                 </tbody>

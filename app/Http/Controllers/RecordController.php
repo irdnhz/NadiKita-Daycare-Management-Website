@@ -8,24 +8,39 @@ use App\Models\Caregiver;
 use App\Models\Child;
 use App\Models\Concern;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 
 class RecordController extends Controller
 {
     public function index(Request $request)
     {
         $tab = in_array($request->query('tab'), ['act', 'stf', 'con']) ? $request->query('tab') : 'act';
+        $isMgmt = auth()->user()->role === 'Management';
+
+        // Management can look back at earlier days. Staff always work on today.
+        $day = today();
+        if ($isMgmt && $request->filled('date')) {
+            try {
+                $picked = Carbon::createFromFormat('Y-m-d', $request->query('date'))->startOfDay();
+                if (!$picked->isFuture()) {
+                    $day = $picked;
+                }
+            } catch (\Throwable $e) {
+                // invalid date: keep today
+            }
+        }
 
         $rooms = config('nadikita.rooms');
         $caregivers = Caregiver::orderBy('id')->get();
         $children = Child::where('is_active', true)->orderBy('id')->get();
 
-        // Today's entries, newest first
+        // Entries for the chosen day, newest first
         $activities = Activity::with(['child', 'caregiver'])
-            ->whereDate('recorded_at', today())->latest('recorded_at')->get();
+            ->whereDate('recorded_at', $day)->latest('recorded_at')->get();
         $concerns = Concern::with(['child', 'caregiver'])
-            ->whereDate('reported_at', today())->latest('reported_at')->get();
+            ->whereDate('reported_at', $day)->latest('reported_at')->get();
 
-        // Live occupancy: children checked in and not yet checked out, per room
+        // Live occupancy is always "right now": children checked in and not yet checked out
         $presentIds = Attendance::where('date', today()->toDateString())
             ->whereNotNull('checked_in_at')->whereNull('checked_out_at')->pluck('child_id');
 
@@ -34,6 +49,8 @@ class RecordController extends Controller
 
         return view('records.index', compact(
             'tab',
+            'isMgmt',
+            'day',
             'rooms',
             'caregivers',
             'children',
