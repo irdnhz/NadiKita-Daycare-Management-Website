@@ -81,6 +81,5 @@ class AlertSeeder extends Seeder
                 ]);
             }
         }
-        $this->call(AlertSeeder::class);
     }
 }
